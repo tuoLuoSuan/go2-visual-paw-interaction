@@ -46,6 +46,8 @@ python tools/release_audit.py --check
 
 维护者有意变更发布文件时，在检查改动后执行 `python tools/release_audit.py --write-manifest`，然后再跑 `--check`，将清单随改动一起提交。不要用重新生成清单来验证下载是否完整。
 
+GitHub 的 Evidence audit 工作流在干净副本中自动执行同样的完整性核对和标准库证据测试。
+
 这些离线检查不等于真机安全认证、重新进行正式实验或重新训练模型。
 
 ## 4. 从数据追到论文表格和图
