@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Unitree GO2 EDU 单目相机前足交互研究、试验结果与离线复现资源。">
+<title>GO2 Visual Paw Interaction | Field Study CC178</title>
+<style>
+:root{color-scheme:light;--paper:#f4f0e8;--ink:#262824;--sub:#555951;--rust:#963c2e;--line:#b6ad9c;--white:#fffaf2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+a{color:var(--rust);text-underline-offset:.25em;text-decoration-thickness:1px}
+a:focus-visible{outline:2px solid var(--rust);outline-offset:5px}
+a:hover{text-decoration-thickness:2px}
+.wrap{width:min(1260px,calc(100% - 100px));margin-inline:auto}
+.mono,.nav,.eyebrow,.figure-id,.label{font-family:"Courier New","Noto Sans CJK SC",monospace;font-weight:700}
+.eyebrow,.figure-id,.label{font-size:.77rem;letter-spacing:.14em}
+.mast{display:flex;justify-content:space-between;gap:2rem;align-items:center;padding:26px 0 23px;border-bottom:1px solid var(--ink)}
+.brand{display:flex;gap:12px;align-items:center;font-size:.81rem;letter-spacing:.12em}
+.mark{display:block;width:13px;height:13px;background:var(--rust);border-radius:100%}
+.nav{display:flex;gap:1.7rem;flex-wrap:wrap;font-size:.82rem}
+.nav a{color:var(--ink);text-decoration:none}
+.nav a:hover{color:var(--rust);text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(340px,.87fr) minmax(480px,1.37fr);gap:49px;padding:51px 0 42px;align-items:start}
+.eyebrow,.figure-id,.label{color:var(--rust)}
+h1,h2,p,figure{margin:0}
+h1{margin:14px 0 17px;font:normal clamp(3.1rem,4.6vw,4.3rem)/.97 Georgia,"Noto Serif CJK SC",serif;letter-spacing:-.062em}
+.hero-copy{padding-top:8px}
+.lede{font:700 1.27rem/1.45 "Noto Serif CJK SC",serif;margin-bottom:13px}
+.summary{color:var(--sub);max-width:36em}
+.status{font-size:.8rem;margin-top:15px;color:var(--sub)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.button{padding:8px 15px;color:var(--white);background:var(--rust);text-decoration:none;font-size:.9rem;border:1px solid var(--rust)}
+.button.secondary{color:var(--ink);background:transparent;border-color:var(--ink)}
+.button:hover{text-decoration:underline}
+.plate{border:1px solid var(--line);background:var(--white);padding:12px 12px 0}
+.plate img{display:block;width:100%;height:auto;background:#ded7cb}
+.plate figcaption{padding:10px 2px 11px;display:flex;align-items:baseline;gap:11px;justify-content:space-between;color:var(--sub);font-size:.77rem}
+.plate figcaption a{flex-shrink:0}
+.fig-detail{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.section-top{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;margin-bottom:17px;flex-wrap:wrap}
+.section-top h2{font:700 1.66rem/1.2 "Noto Serif CJK SC",serif}
+.evidence{border-top:1px solid var(--ink);padding:23px 0 34px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+.metric{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 20px 16px;min-width:0}
+.metric:first-child{padding-left:0}
+.metric+.metric{border-left:1px solid var(--line)}
+.metric dt{font-weight:700;font-size:.93rem}
+.metric dd{margin:0}
+.metric .fraction{font:normal 3.65rem/1.07 Georgia,serif;letter-spacing:-.045em;margin:1px 0 5px}
+.slash{color:var(--rust)}
+.metric-detail,.note{font-size:.82rem;color:var(--sub)}
+.note{padding-top:13px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:55px;padding:42px 0;border-top:1px solid var(--ink)}
+.two-col h2{font:700 1.75rem/1.3 "Noto Serif CJK SC",serif;margin:10px 0}
+.two-col p{max-width:40em;color:var(--sub)}
+.links{padding-left:1.2rem;margin:14px 0}
+.links li{margin:.35rem 0}
+.paper-title{font-family:Georgia,serif;color:var(--ink);font-weight:700}
+footer{padding:17px 0 38px;border-top:1px solid var(--ink);font-size:.77rem;color:var(--sub)}
+@media(max-width:1050px){.wrap{width:calc(100% - 58px)}.hero{gap:28px;grid-template-columns:minmax(280px,.9fr) minmax(360px,1.1fr)}}
+@media(max-width:780px){.wrap{width:calc(100% - 34px)}.mast{padding:15px 0;gap:.85rem;align-items:flex-start;flex-direction:column}.nav{gap:1rem}.hero{grid-template-columns:1fr;gap:25px;padding:28px 0}.hero-copy{padding:0}h1{font-size:clamp(2.8rem,10vw,4.5rem)}.plate{padding:8px 8px 0}.plate figcaption{padding:8px 1px;gap:5px}.metric{padding:13px 7px}.metric .fraction{font-size:clamp(1.9rem,7vw,3.2rem)}.metric-detail{overflow-wrap:anywhere}.metric dt{font-size:.78rem}.two-col{grid-template-columns:1fr;gap:24px;padding:26px 0}.section-top h2{font-size:1.45rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <div class="brand mono"><span class="mark" aria-hidden="true"></span> GO2 / FIELD STUDY · CC178</div>
+    <nav class="nav" aria-label="页面导航"><a href="#evidence">01 / 实验证据</a><a href="#reproduce">02 / 离线复现</a><a href="#paper">03 / 论文信息</a></nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow">ROBOTICS RESEARCH / UNITREE GO2 EDU</p>
+        <h1 id="title">GO2 Visual<br>Paw Interaction</h1>
+        <p class="lede">一台单目相机，一块固定交互区，一次前足握手。</p>
+        <p class="summary">机器人通过前置 RGB 相机检测手部，在限定区域内选择对应前足，完成接近、接触保持与退出。本研究不主张通用三维定位或任意位置握手。</p>
+        <div class="actions"><a class="button" href="manuscript/CC178_Expanded_JPCS_9pages.pdf">下载九页论文</a><a class="button secondary" href="QUICKSTART.md">无需机器狗的离线复现</a></div>
+        <p class="status">CCICS 2026 已接收 · 稿件 CC178 · DOI 与出版信息待核实</p>
+      </div>
+      <figure class="plate">
+        <img src="../figures/fig1_experiment_scene.png" width="960" height="544" alt="真实试验中，趴姿 Unitree GO2 EDU 的前足与操作者的手接触">
+        <figcaption><span class="fig-detail"><span class="figure-id">FIG. 01</span> 趴姿主实验录像代表帧</span><a href="../figures/figure_photo_provenance.md">照片溯源 ↗</a></figcaption>
+      </figure>
+    </section>
+    <section class="evidence" id="evidence" aria-labelledby="evidence-title">
+      <div class="section-top"><h2 id="evidence-title">一次接触，不等于一次无中止完成。</h2><p class="label">01 / FORMAL-02 · 10 次连续尝试</p></div>
+      <dl class="metrics">
+        <div class="metric"><dt>独立视频观察：接触</dt><dd class="fraction">10<span class="slash">/</span>10</dd><dd class="metric-detail"><a href="../data/formal02/FORMAL-02_ANNOTATION.md">看观察标注</a></dd></div>
+        <div class="metric"><dt>独立视频观察：保持 ≥ 0.6 s</dt><dd class="fraction">10<span class="slash">/</span>10</dd><dd class="metric-detail"><a href="../data/formal02/FORMAL-02_ANNOTATION.md">看端点定义</a></dd></div>
+        <div class="metric"><dt>运行记录：无执行中止</dt><dd class="fraction">9<span class="slash">/</span>10</dd><dd class="metric-detail"><a href="../data/formal02/CORRECTION_RECORD.md">看 trial 002 纠错</a></dd></div>
+      </dl>
+      <p class="note">第 2 次尝试在观察到接触后发生 <code>TRACKING_ERROR</code>。选足正确性未测量。<a href="../data/formal03_standing/README.md">站姿记录</a>是单独的定性扩展，不计入趴姿统计。</p>
+    </section>
+    <div class="two-col">
+      <section id="reproduce" aria-labelledby="reproduce-title">
+        <p class="label">02 / REPRODUCIBILITY</p><h2 id="reproduce-title">先从存档复现</h2>
+        <p>读实验记录，核对发布包，再用归档逐步数据重算论文的趴姿 MLP／GRU 对比。不需要连接机器人；离线验证不等于真机安全认证。</p>
+        <ul class="links"><li><a href="QUICKSTART.md">环境及分级复现命令</a></li><li><a href="../data/formal02/README.md">FORMAL-02 记录、日志和图源数据</a></li><li><a href="../data/policy_comparison/README.md">趴姿 MLP／GRU 评估数据和边界</a></li></ul>
+      </section>
+      <section id="paper" aria-labelledby="paper-title">
+        <p class="label">03 / MANUSCRIPT</p><h2 id="paper-title">论文与材料</h2>
+        <p lang="en"><span class="paper-title">Constrained Monocular Vision-Guided Handshake Interaction for Quadruped Robots</span><br>Liangbin Wu†, Shouchen Chen†, Yihuang Zheng, Hongxin Chen and Xiaowei Chen*</p>
+        <p class="note">† 共同第一作者；* 通讯作者。九页稿是作者版本，不代表已经出版或获 EI 检索。</p>
+        <ul class="links"><li><a href="PAPER.md">论文信息、主张及材料索引</a></li><li><a href="../CITATION.cff">机器可读引用信息</a></li></ul>
+      </section>
+    </div>
+  </main>
+  <footer>公开研究包 · 原始视频不随仓库分发 · 未附带开源许可证 · <a href="../README.md">返回 README</a></footer>
+</div>
+</body>
+</html>
