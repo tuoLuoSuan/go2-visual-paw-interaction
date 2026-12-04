@@ -93,7 +93,7 @@ docs/                     实验范围、环境、来源和可用性说明
 python -m unittest discover -s tests -v
 python -m unittest discover -s simulation/tests -v
 python -m unittest discover -s vision/tests -v
-python tools/release_audit.py
+python tools/release_audit.py --check
 python simulation/src/reconstruct_metrics.py data/policy_comparison/mlp --tol 1e-9
 python simulation/src/reconstruct_metrics.py data/policy_comparison/gru --tol 1e-9
 ```

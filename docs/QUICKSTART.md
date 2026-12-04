@@ -39,19 +39,14 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python -m unittest discover -s simulation/tests -v
 python -m unittest discover -s vision/tests -v
-python tools/release_audit.py
+python tools/release_audit.py --check
 ```
 
-最后一条会检查公开目录并**重新生成** `MANIFEST.sha256`，不是只读验签工具。下载后应先核对已有 manifest，再运行会改写它的命令。Linux/macOS 可用 `sha256sum -c MANIFEST.sha256`；PowerShell 可用：
+最后一条按现有的 `MANIFEST.sha256` 做只读核对，无需安装依赖。它核对文件内容与清单覆盖范围（包括遗漏、多出或修改的文件），并执行发布审计；失败会列出原因并以非零状态退出，不修改文件。建议在干净的下载副本中运行，先移走生成的图表或其它额外文件。SHA-256 用于核对内容，不能替代作者签名。
 
-```powershell
-Get-Content MANIFEST.sha256 | ForEach-Object {
-    $expected, $relative = $_ -split '  ', 2
-    if ((Get-FileHash -LiteralPath $relative -Algorithm SHA256).Hash.ToLower() -ne $expected) {
-        throw "SHA-256 mismatch: $relative"
-    }
-}
-```
+维护者有意变更发布文件时，在检查改动后执行 `python tools/release_audit.py --write-manifest`，然后再跑 `--check`，将清单随改动一起提交。不要用重新生成清单来验证下载是否完整。
+
+GitHub 的 Evidence audit 工作流在干净副本中自动执行同样的完整性核对和标准库证据测试。
 
 这些离线检查不等于真机安全认证、重新进行正式实验或重新训练模型。
 
