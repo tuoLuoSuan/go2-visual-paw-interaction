@@ -1,6 +1,22 @@
+<sub>FIELD STUDY / UNITREE GO2 EDU / CC178</sub>
+
 # GO2 Visual Paw Interaction
 
+**一台单目相机，一块固定交互区，一次前足握手。**
+
 这是一个面向 Unitree GO2 EDU 的视觉引导前足人机交互研究原型。系统使用机器人自带前置单目 RGB 相机检测用户手部，在受约束的固定交互区域内判断手位于画面左侧或右侧，随后由趴姿控制器选择对应前足、执行接近、接触保持和安全退出。
+
+[**下载九页论文 PDF**](docs/manuscript/CC178_Expanded_JPCS_9pages.pdf) · [**离线复现**](docs/QUICKSTART.md) · [**查阅真机证据**](#真机证据口径) · [项目概览（本地浏览）](docs/research-overview.html)
+
+<img src="figures/fig1_experiment_scene.png" alt="正式趴姿实验的录像代表帧：Unitree GO2 EDU 的前足与操作者手部接触" width="920">
+
+<sub>图 01 · FORMAL-02 趴姿主实验代表帧，不代表每次尝试都无中止。<a href="figures/figure_photo_provenance.md">影像溯源</a></sub>
+
+| 观察到接触 | 观察到保持 ≥ 0.6 s | 无执行中止地完成 |
+| :---: | :---: | :---: |
+| **10 / 10** | **10 / 10** | **9 / 10** |
+
+三个指标基于同一组十次正式尝试，不能互换。接触和保持采用[独立视频观察](data/formal02/FORMAL-02_ANNOTATION.md)；执行完成以[运行日志与纠错记录](data/formal02/CORRECTION_RECORD.md)为准。
 
 本仓库是面向论文核验与学术交流的 **公开 GitHub 研究包**，不是成熟产品。仓库当前未附带开源许可证；公开可见不等于自动授予复制、修改或再分发许可。
 
@@ -21,15 +37,11 @@ Liangbin Wu†, Shouchen Chen†, Yihuang Zheng, Hongxin Chen and Xiaowei Chen*.
 - [论文中的趴姿 MLP / GRU 对比](data/policy_comparison/README.md)
 - [v0.3.0 更新说明](docs/RELEASE_NOTES_v0.3.0.md) · [引用信息](CITATION.cff)
 
-## 实际效果
+## 站姿定性扩展
 
-**趴姿主实验：**十次正式尝试视频中的代表帧，不代表所有试验均无中止。
+下图来自第二个站姿录制段；三段记录与趴姿统计分开。
 
-<img src="figures/fig1_experiment_scene.png" alt="GO2 趴姿前足与人手接触的真实实验画面" width="640">
-
-**站姿定性扩展：**第二个站姿录制段；三段记录与趴姿统计分开。
-
-<img src="figures/fig5_standing_extension.png" alt="GO2 站姿握手的真实实验画面，录制段 2，65 秒" width="640">
+<img src="figures/fig5_standing_extension.png" alt="GO2 站姿与操作者握手的真实实验画面，录制段 2，65 秒" width="660">
 
 两张图片均为已公开的真实录像抽帧，来源和处理见[照片溯源](figures/figure_photo_provenance.md)。原始视频不随仓库分发。
 
