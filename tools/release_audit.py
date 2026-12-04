@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import re
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_MODEL_SHA = "9de29f01893534b20cd395de82d3d6096a41a1c17d0db1b43d586b59a00f7958"
@@ -34,20 +35,37 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def release_files() -> list[Path]:
+def release_entries() -> list[Path]:
+    def sort_key(path: Path) -> tuple[str, str]:
+        name = path.relative_to(ROOT).as_posix()
+        return name.casefold(), name
+
     return sorted(
-        path
-        for path in ROOT.rglob("*")
-        if path.is_file()
-        and not any(part in EXCLUDED_MANIFEST_PARTS for part in path.parts)
-        and path.suffix.lower() not in {".pyc", ".pyo"}
-        and path.name != "MANIFEST.sha256"
+        (
+            path
+            for path in ROOT.rglob("*")
+            if not any(
+                part in EXCLUDED_MANIFEST_PARTS for part in path.relative_to(ROOT).parts
+            )
+            and path.suffix.lower() not in {".pyc", ".pyo"}
+            and path != ROOT / "MANIFEST.sha256"
+            and (path.is_symlink() or path.is_file())
+        ),
+        key=sort_key,
     )
+
+
+def release_files() -> list[Path]:
+    return [path for path in release_entries() if not path.is_symlink()]
 
 
 def audit() -> list[str]:
     errors: list[str] = []
-    files = release_files()
+    entries = release_entries()
+    links = [path for path in entries if path.is_symlink()]
+    if links:
+        return [f"symlink in release: {path.relative_to(ROOT).as_posix()}" for path in links]
+    files = entries
     for path in files:
         rel = path.relative_to(ROOT)
         if any(part in FORBIDDEN_NAMES for part in rel.parts):
@@ -92,20 +110,101 @@ def audit() -> list[str]:
     return errors
 
 
+MANIFEST_ROW = re.compile(r"([0-9a-fA-F]{64})  (.+)")
+
+
+def check_manifest() -> list[str]:
+    """Check coverage and hashes without modifying or trusting listed paths."""
+    manifest = ROOT / "MANIFEST.sha256"
+    if manifest.is_symlink():
+        return ["MANIFEST.sha256 must not be a symbolic link"]
+    try:
+        contents = manifest.read_text(encoding="utf-8")
+    except (OSError, UnicodeError):
+        return ["missing or unreadable MANIFEST.sha256"]
+
+    errors: list[str] = []
+    expected: dict[str, str] = {}
+    for number, row in enumerate(contents.splitlines(), 1):
+        match = MANIFEST_ROW.fullmatch(row)
+        if match is None:
+            errors.append(f"malformed manifest line {number}")
+            continue
+        digest, name = match.groups()
+        relative = PurePosixPath(name)
+        if (
+            relative.as_posix() != name
+            or relative.is_absolute()
+            or not relative.parts
+            or ".." in relative.parts
+            or "\\" in name
+            or ":" in name
+            or "\x00" in name
+            or name == "MANIFEST.sha256"
+        ):
+            errors.append(f"invalid manifest path on line {number}")
+            continue
+        if name in expected:
+            errors.append(f"duplicate manifest entry: {name}")
+            continue
+        expected[name] = digest.lower()
+
+    actual: dict[str, Path] = {}
+    for path in release_entries():
+        name = path.relative_to(ROOT).as_posix()
+        if path.is_symlink():
+            errors.append(f"symlink in release: {name}")
+        else:
+            actual[name] = path
+
+    errors.extend(f"missing from release: {name}" for name in sorted(expected.keys() - actual.keys()))
+    errors.extend(f"not listed in manifest: {name}" for name in sorted(actual.keys() - expected.keys()))
+    for name in sorted(expected.keys() & actual.keys()):
+        try:
+            digest = sha256(actual[name])
+        except OSError:
+            errors.append(f"cannot read release file: {name}")
+        else:
+            if digest != expected[name]:
+                errors.append(f"SHA-256 mismatch: {name}")
+    return errors
+
+
 def write_manifest() -> None:
     rows = [
         f"{sha256(path)}  {path.relative_to(ROOT).as_posix()}"
         for path in release_files()
     ]
-    with (ROOT / "MANIFEST.sha256").open("w", encoding="utf-8", newline="\n") as handle:
-        handle.write("\n".join(rows) + "\n")
+    manifest = ROOT / "MANIFEST.sha256"
+    if manifest.is_symlink():
+        raise ValueError("MANIFEST.sha256 must not be a symbolic link")
+    with manifest.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.writelines(f"{row}\n" for row in rows)
 
 
-if __name__ == "__main__":
-    found = audit()
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Audit the offline research release.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="verify the existing manifest without writing")
+    mode.add_argument(
+        "--write-manifest", action="store_true", help="regenerate the manifest after auditing (default)"
+    )
+    args = parser.parse_args()
+    found = check_manifest() if args.check else []
+    if not found:
+        try:
+            found = audit()
+            if not found and not args.check:
+                write_manifest()
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            found = [f"cannot audit release ({type(error).__name__})"]
     if found:
         print("RELEASE_AUDIT_FAILED")
         print("\n".join(f"- {item}" for item in found))
-        sys.exit(1)
-    write_manifest()
+        return 1
     print("RELEASE_AUDIT_OK")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
