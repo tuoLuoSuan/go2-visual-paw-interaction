@@ -6,7 +6,7 @@
 
 这是一个面向 Unitree GO2 EDU 的视觉引导前足人机交互研究原型。系统使用机器人自带前置单目 RGB 相机检测用户手部，在受约束的固定交互区域内判断手位于画面左侧或右侧，随后由趴姿控制器选择对应前足、执行接近、接触保持和安全退出。
 
-[**下载九页论文 PDF**](docs/manuscript/CC178_Expanded_JPCS_9pages.pdf) · [**离线复现**](docs/QUICKSTART.md) · [**查阅真机证据**](#真机证据口径) · [项目概览（本地浏览）](docs/research-overview.html)
+[**查看正式发表版（DOI）**](https://doi.org/10.1088/1742-6596/3366/1/012011) · [**离线复现**](docs/QUICKSTART.md) · [**查阅真机证据**](#真机证据口径) · [项目概览（本地浏览）](docs/research-overview.html)
 
 <img src="figures/fig1_experiment_scene.png" alt="正式趴姿实验的录像代表帧：Unitree GO2 EDU 的前足与操作者手部接触" width="920">
 
@@ -28,11 +28,11 @@ Liangbin Wu†, Shouchen Chen†, Yihuang Zheng, Hongxin Chen and Xiaowei Chen*.
 
 † 吴良斌、陈守晨共同第一作者；* 陈小薇为通讯作者。
 
-论文已被 **CCICS 2026 接收，稿件编号 CC178**。这是录用状态，不代表已出版或已被 EI 检索。最终出版信息和 DOI 尚未确认。作者已将当前九页扩充稿作为作者版本公开；私人录用邮件、注册材料和原始视频不上传。
+论文（稿件编号 CC178）已正式发表于 **CCICS 2026 会议论文集**：*Journal of Physics: Conference Series*, **3366**(1), 012011 (2026)。DOI：[10.1088/1742-6596/3366/1/012011](https://doi.org/10.1088/1742-6596/3366/1/012011)。正式发表不等于 EI 收录；本论文的 EI 收录状态尚未核实。私人录用邮件、注册材料和原始视频不上传。
 
 - [论文信息与结果—材料索引](docs/PAPER.md)
-- [当前九页论文 PDF](docs/manuscript/CC178_Expanded_JPCS_9pages.pdf)
-- [LaTeX 源文件包](docs/manuscript/CC178_Expanded_LaTeX_Source.zip)
+- [九页扩充稿 PDF（作者版本）](docs/manuscript/CC178_Expanded_JPCS_9pages.pdf)
+- [作者版本 LaTeX 源文件包](docs/manuscript/CC178_Expanded_LaTeX_Source.zip)
 - [快速开始：无需机器狗的离线检查](docs/QUICKSTART.md)
 - [论文中的趴姿 MLP / GRU 对比](data/policy_comparison/README.md)
 - [v0.3.0 更新说明](docs/RELEASE_NOTES_v0.3.0.md) · [引用信息](CITATION.cff)
@@ -132,5 +132,7 @@ python simulation/src/reconstruct_metrics.py data/policy_comparison/gru --tol 1e
 本仓库没有捆绑 Unitree SDK、CycloneDDS、Unitree MuJoCo 资产或 `hand_landmarker.task`。相机内参工件在 Ubuntu VM 中曾按 ID 和哈希核验，但未进入 Windows 最终归档，因此这里不会声称标定文件已经随仓库提供。详见 `docs/ENVIRONMENTS.md`、`docs/DATA_AVAILABILITY.md` 和 `THIRD_PARTY_NOTICES.md`。
 
 ## English summary
+
+The CCICS 2026 proceedings paper is published in *Journal of Physics: Conference Series*, 3366(1), 012011 (2026), [DOI 10.1088/1742-6596/3366/1/012011](https://doi.org/10.1088/1742-6596/3366/1/012011). Liangbin Wu and Shouchen Chen share first authorship. EI Compendex indexing has not been verified.
 
 This public research package contains the paper-aligned code, deployment models, compact real-robot evidence and figure sources for a Unitree GO2 EDU monocular-RGB paw-interaction prototype. The main experiment comprises ten commanded prone trials: observer-rated contact and a hold of at least 0.6 s were reported in 10/10 trial segments, while clean execution completed in 9/10 attempts and one attempt aborted with a tracking error after observed contact. Correct paw selection was not measurable from the lateral recording view. The three standing recordings are a separate qualitative extension. The system is restricted to a predefined interaction zone and does not claim general monocular 3D localization. No open-source licence is granted by repository visibility alone.

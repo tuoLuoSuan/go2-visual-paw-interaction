@@ -18,7 +18,7 @@
 | 作者版本论文 | 已包含于 `docs/manuscript/`；为作者准备的九页 JPCS 版本，不等同于出版社排版 |
 | 稳定公开标识符 | 尚未分配；当前没有创建 Zenodo、OSF 或机构仓库 DOI |
 
-论文已获 CCICS 2026 录用；代码链接、数据仓库标识符、许可和视频访问方式仍须与最终出版声明保持一致。当前 GitHub 仓库已经公开，但没有 DOI 或开放许可证，且不包含原始视频、第三方 MediaPipe task 模型和相机内参实体文件，因此不能描述为完整的公共数据集或从零复现包。当前元数据见 [PAPER.md](PAPER.md)，本次材料更新见 [v0.3.0](RELEASE_NOTES_v0.3.0.md)。
+论文已发表于 CCICS 2026 会议论文集（[论文 DOI](https://doi.org/10.1088/1742-6596/3366/1/012011)），正式版指向本 GitHub 仓库。论文 DOI 不等于代码或数据归档 DOI。当前 GitHub 仓库已经公开，但没有 DOI 或开放许可证，且不包含原始视频、第三方 MediaPipe task 模型和相机内参实体文件，因此不能描述为完整的公共数据集或从零复现包。当前元数据见 [PAPER.md](PAPER.md)，本次材料更新见 [v0.3.0](RELEASE_NOTES_v0.3.0.md)。
 
 ## English availability summary
 

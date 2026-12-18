@@ -1,4 +1,4 @@
-# Associated manuscript
+# Published paper and author materials
 
 ## Bibliographic information
 
@@ -12,16 +12,18 @@ Liangbin Wu¹†, Shouchen Chen²†, Yihuang Zheng², Hongxin Chen² and Xiaowe
 
 † Liangbin Wu and Shouchen Chen contributed equally and share first authorship. * Corresponding author: Xiaowei Chen, chenxw@fjnu.edu.cn.
 
-Status checked on 2026-09-20 against the authors' acceptance notice dated 2026-08-27: **accepted by the 3rd International Conference on Computational Intelligence and Communication System (CCICS 2026), manuscript CC178**. The notice lists alternative proceedings series; the final publication venue, volume, pages, DOI and EI indexing have not been verified. Use “accepted”, not “published” or “EI-indexed”.
+**Published in the CCICS 2026 proceedings** (manuscript CC178), *Journal of Physics: Conference Series*, **3366**(1), article 012011 (2026), IOP Publishing. DOI: [10.1088/1742-6596/3366/1/012011](https://doi.org/10.1088/1742-6596/3366/1/012011). EI Compendex and CPCI indexing for this article have not been verified.
 
-The current author-prepared version uses a nine-page JPCS layout after the organizer invited an 8–10 page expansion. A template is not proof of final publication venue. The author version and its LaTeX source are included in [`docs/manuscript/`](manuscript/); the acceptance letter, reviewer correspondence, registration materials and raw videos remain private.
+The repository preserves the nine-page author version and its LaTeX source in [`docs/manuscript/`](manuscript/). The publisher’s version of record is separate. The acceptance letter, reviewer correspondence, registration materials and raw videos remain private.
 
-## Current manuscript files
+## Paper versions
 
-- [CC178 expanded nine-page PDF](manuscript/CC178_Expanded_JPCS_9pages.pdf)
+- [Published version of record (DOI)](https://doi.org/10.1088/1742-6596/3366/1/012011)
+
+- [CC178 expanded nine-page PDF (author version)](manuscript/CC178_Expanded_JPCS_9pages.pdf)
 - [LaTeX source package](manuscript/CC178_Expanded_LaTeX_Source.zip)
 
-The expanded version adds implementation details, archived training settings, endpoint decision rules and a descriptive MLP/GRU distance figure. It does not add robot trials or change the ten-trial denominators. The paper reports the author-prepared submission version, not a publisher-formatted proceedings version.
+The expanded version adds implementation details, archived training settings, endpoint decision rules and a descriptive MLP/GRU distance figure. It does not add robot trials or change the ten-trial denominators. Cite the publisher’s version of record rather than the archived author PDF.
 
 ## What the paper reports
 
@@ -44,6 +46,6 @@ The public figures and structured records support the claims in the manuscript. 
 
 ## Citation
 
-Wu, L., Chen, S., Zheng, Y., Chen, H., and Chen, X. (2026). *Constrained Monocular Vision-Guided Handshake Interaction for Quadruped Robots*. Accepted by CCICS 2026, manuscript CC178; publication details pending.
+Wu, L., Chen, S., Zheng, Y., Chen, H., and Chen, X. (2026). *Constrained Monocular Vision-Guided Handshake Interaction for Quadruped Robots*. *Journal of Physics: Conference Series*, 3366(1), 012011. [https://doi.org/10.1088/1742-6596/3366/1/012011](https://doi.org/10.1088/1742-6596/3366/1/012011).
 
-The machine-readable [CITATION.cff](../CITATION.cff) separates software attribution from the paper's author list. Its preferred citation is temporarily typed `unpublished` because acceptance is confirmed but publication metadata are not. Add the verified proceedings citation and DOI when available.
+The machine-readable [CITATION.cff](../CITATION.cff) separates software attribution from the paper's author list. Its preferred citation describes the published proceedings paper.
